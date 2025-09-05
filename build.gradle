@@ -1,0 +1,56 @@
+plugins {
+	id 'java'
+//	id 'org.springframework.boot' version '2.7.8-SNAPSHOT'
+	id 'org.springframework.boot' version '2.7.17' // 추후 안정버전으로 개선
+	id 'io.spring.dependency-management' version '1.0.15.RELEASE'
+}
+
+group = 'com.pethotel' //group = 'com.example' 기본값에서 pethotel로 통일
+version = '0.0.1-SNAPSHOT'
+sourceCompatibility = '17'
+targetCompatibility = '17' //0827 jdk 17로 수정
+// 현재 프로젝트 JDK 버전이 11이라 너무 시대에 뒤떨어져있음 - 17 또는 21로 개선
+
+configurations {
+	compileOnly {
+		extendsFrom annotationProcessor
+	}
+}
+
+repositories {
+	mavenCentral()
+	maven { url 'https://repo.spring.io/milestone' }
+	maven { url 'https://repo.spring.io/snapshot' }
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter'
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+	implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:2.3.0'
+//	implementation 'javax.servlet:javax.servlet-api:4.0.1'
+	implementation 'org.slf4j:slf4j-api:1.7.36'
+	
+	
+	compileOnly 'org.projectlombok:lombok:1.18.30'
+	annotationProcessor 'org.projectlombok:lombok:1.18.30'
+	
+	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+	runtimeOnly 'com.mysql:mysql-connector-j'
+	annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
+	
+	// 08/22 
+	// - 체크 위해 src에 test 폴더 및 관련 항목(의존성)추가 
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	
+	// https://mvnrepository.com/artifact/org.bgee.log4jdbc-log4j2/log4jdbc-log4j2-jdbc4.1
+	implementation group: 'org.bgee.log4jdbc-log4j2', name: 'log4jdbc-log4j2-jdbc4.1', version: '1.16'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
+
+
+
